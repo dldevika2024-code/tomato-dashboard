@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tomato Plant Monitoring</title>
+
+<style>
+body{
+font-family:Arial;
+margin:20px;
+}
+
+.card{
+border:1px solid #ccc;
+padding:15px;
+margin:10px;
+border-radius:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🌱 Tomato Plant Monitoring Dashboard</h1>
+
+<div class="card">
+Temperature: <span id="temp">Loading...</span>
+</div>
+
+<div class="card">
+Humidity: <span id="hum">Loading...</span>
+</div>
+
+<div class="card">
+Light Intensity: <span id="light">Loading...</span>
+</div>
+
+<div class="card">
+Distance: <span id="dist">Loading...</span>
+</div>
+
+<script>
+
+const channelID = "3405084";
+
+async function loadData()
+{
+ const response =
+ await fetch(
+ `https://api.thingspeak.com/channels/${channelID}/feeds.json?results=1`
+ );
+
+ const data = await response.json();
+
+ const feed = data.feeds[0];
+
+ document.getElementById("temp").innerHTML =
+ feed.field1 + " °C";
+
+ document.getElementById("hum").innerHTML =
+ feed.field2 + " %";
+
+ document.getElementById("light").innerHTML =
+ feed.field3;
+
+ document.getElementById("dist").innerHTML =
+ feed.field4 + " cm";
+}
+
+loadData();
+
+setInterval(loadData,15000);
+
+</script>
+
+</body>
+</html>
